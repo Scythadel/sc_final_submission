@@ -1,0 +1,5 @@
+dt = 0.01
+t_total = 10
+nbodies = 2
+Sun   1.0     0 0 0   0 0 0
+Earth 3.0e-6  1 0 0   0 0.0172 0

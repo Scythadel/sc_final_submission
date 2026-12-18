@@ -1,6 +1,6 @@
 module input_module
-  implicit none
   use constants
+  implicit none
   integer, parameter :: name_length = 16
 contains
 
@@ -27,13 +27,14 @@ contains
 
     subroutine read_input(filename, nbodies, names, mass, pos, vel, dt, nsteps)
         character(len=*), intent(in) :: filename
-        integer, intent(in) :: nbodies
+        integer, intent(out) :: nbodies
         character(len=name_length), allocatable, intent(out) :: names(:)
         real(dp), allocatable, intent(out) :: mass(:), pos(:,:), vel(:,:)
         real(dp), intent(out) :: dt
         integer, intent(out) :: nsteps
         character(len=256) :: line, key, value
         real(dp) :: t_total
+        integer:: unit, ios, i, eq
 
         dt = -1.0_dp
         t_total = -1.0_dp
@@ -84,3 +85,4 @@ contains
         end do
         close (unit)
     end subroutine read_input
+end module input_module
