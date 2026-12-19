@@ -25,13 +25,12 @@ contains
         end do
     end subroutine next_line
 
-    subroutine read_input(filename, nbodies, names, mass, pos, vel, dt, nsteps)
+    subroutine read_input(filename, nbodies, names, mass, pos, vel, dt, nsteps, k_save, m)
         character(len=*), intent(in) :: filename
-        integer, intent(out) :: nbodies
         character(len=name_length), allocatable, intent(out) :: names(:)
         real(dp), allocatable, intent(out) :: mass(:), pos(:,:), vel(:,:)
         real(dp), intent(out) :: dt
-        integer, intent(out) :: nsteps
+        integer, intent(out) :: nbodies, nsteps, k_save, m
         character(len=256) :: line, key, value
         real(dp) :: t_total
         integer:: unit, ios, i, eq
@@ -40,6 +39,8 @@ contains
         t_total = -1.0_dp
         nsteps = -1
         nbodies = -1
+        k_save = -1
+        m = -1
 
         open (newunit=unit, file=filename, status='old', action='read', iostat=ios)
         if (ios /= 0) call fail('cannot open input file '//trim(filename))
@@ -60,6 +61,10 @@ contains
             read (value, *, iostat=ios) nsteps
         case ('nbodies')
             read (value, *, iostat=ios) nbodies
+        case ('k_save')
+            read (value, *, iostat=ios) k_save
+        case ('m')
+            read (value, *, iostat=ios) m
         case default
             call fail('unknown key in input file: '//trim(key))
         end select
@@ -73,6 +78,8 @@ contains
         if (dt < 0) dt = t_total / nsteps
         if (nsteps < 1) call fail('simulation has no steps')
         if (nbodies < 1) call fail('nbodies must be at least 1')
+        if (k_save < 1) call fail('k_save must be given and at least 1')
+        if (m < 1) call fail('m_print must be given and at least 1')
 
         allocate (names(nbodies), mass(nbodies), pos(3,nbodies), vel(3,nbodies), stat=ios)
         if (ios /= 0) call fail('could not allocate memory')
