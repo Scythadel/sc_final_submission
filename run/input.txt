@@ -2,7 +2,7 @@
 # Units: length AU, time days, mass solar masses, velocity AU/day
 dt      = 1.0      # time step
 t_total = 4333.0      # total simulated time
-k  = 100      # writes the positions to the output file every this number of steps
+k = 100      # writes the positions to the output file every this number of steps
 m = 1000      # prints progress every this amount of steps
 nbodies = 2
 # name      mass          x            y    z    vx   vy               vz

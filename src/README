@@ -1,1 +1,30 @@
-"# sc_final_submission" 
+Planetary motion simulator - src code
+
+Simulates objects moving under gravity with the velocity Verlet algorithm. Units: length in AU, time in days, mass in solar masses.
+
+Files include:
+constants.f90        holds real kind and the gravitational constant G
+read_input.f90       reads and checks the input file (input_module)
+forces.f90           caluclates gravitational acceleration and total energy
+verlet_velocity.f90  one time step of the velocity Verlet algorithm
+output.f90           writes to the output file and prints progress to the screen
+main.f90             main program (planets)
+visualize.py         plots and visualizes the output file using Python
+
+Compiling:
+Uses gfortran. Order of compilation goes as follows:
+
+    gfortran -O2 constants.f90 forces.f90 verlet_velocity.f90 read_input.f90 output.f90 main.f90 -o planets
+
+Running:
+    ./planets [input_file] [output_file]
+
+Defaults are input.txt and output.txt in the current folder (Sun and Jupiter).
+
+Visualization:
+Requires Python 3 with matplotlib, numpy and pillow:
+
+    pip install matplotlib numpy pillow
+    python visualize.py output.txt                          orbit plot
+    python visualize.py output.txt --animate orbits.gif     animated plot
+    python visualize.py output.txt --only Sun               only the named objects
