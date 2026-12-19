@@ -5,9 +5,9 @@ program test_read
   character(len=name_length), allocatable :: names(:)
   real(dp), allocatable :: mass(:), pos(:,:), vel(:,:)
   real(dp) :: dt
-  integer :: nsteps, nbodies, i
-  call read_input('tests/test.txt', nbodies, names, mass, pos, vel, dt, nsteps)
-  print *, 'dt =', dt, ' nsteps =', nsteps, ' nbodies =', nbodies
+  integer :: nsteps, nbodies, k, m, i
+  call read_input('tests/test.txt', nbodies, names, mass, pos, vel, dt, nsteps, k, m)
+  print *, 'dt =', dt, ' nsteps =', nsteps, ' nbodies =', nbodies, ' k =', k, ' m =', m
   do i = 1, nbodies
     print *, trim(names(i)), mass(i), pos(:,i), vel(:,i)
   end do

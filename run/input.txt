@@ -1,0 +1,10 @@
+# Sun and Jupiter - one Jupiter orbit
+# Units: length AU, time days, mass solar masses, velocity AU/day
+dt      = 1.0      # time step
+t_total = 4333.0      # total simulated time
+k  = 100      # writes the positions to the output file every this number of steps
+m = 1000      # prints progress every this amount of steps
+nbodies = 2
+# name      mass          x            y    z    vx   vy               vz
+Sun         1.000000e+00  0.0          0.0  0.0  0.0  0.0              0.0
+Jupiter     9.545800e-04  5.2044000    0.0  0.0  0.0  7.544028023e-03  0.0
