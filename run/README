@@ -1,0 +1,30 @@
+Planetary motion simulator - run procedure
+
+After building the program from src:
+
+    ../src/planets input.txt output.txt
+
+The example input.txt simulates the Sun and Jupiter for one Jupiter orbit
+with 4333 days and time step of 1 day. output.txt is the result of that run.
+
+Input file format:
+1)     dt      = 1.0     # time step (days)
+       t_total = 4333.0  # total simulated time (days)
+       nsteps  = 4333    # number of time steps
+       k       = 100     # saves positions to the output file every k steps
+       m       = 1000    # print to the screen every m steps
+       nbodies = 2       # number of objects (please put this as the last parameter)
+
+2) nbodies lines and there must be 1 per obj:
+
+       name  mass  x  y  z  vx  vy  vz
+
+   The name has no spaces and max 16 characters.
+
+All # are comments. Blank lines don't count. If the file is wrong, the program prints "Error: ..." saying what is wrong and stops
+
+Screen is printed at the start, m step and at the end. Step number, time, number of rows written and the position of each object is shown. Also change in total energy which shows how accurate the run was. Closer it is to 0 the btter.
+
+Plotting:
+    python ../src/visualize.py output.txt                       output.png
+    python ../src/visualize.py output.txt --animate orbit.gif   animation
