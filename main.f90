@@ -9,14 +9,14 @@ program planets
   character(len=name_length), allocatable :: names(:)
   real(dp), allocatable :: mass(:), pos(:,:), vel(:,:), acc(:,:)
   real(dp) :: dt, energy_start, energy_end
-  integer :: nbodies, nsteps, step, frames, out_unit, k_save, m
+  integer :: nbodies, nsteps, step, frames, out_unit, k, m
 
   input_file = 'input.txt'
   output_file = 'output.txt'
   if (command_argument_count() >= 1) call get_command_argument(1, input_file)
   if (command_argument_count() >= 2) call get_command_argument(2, output_file)
 
-  call read_input(input_file, nbodies, names, mass, pos, vel, dt, nsteps, k_save, m)
+  call read_input(input_file, nbodies, names, mass, pos, vel, dt, nsteps, k, m)
   allocate (acc(3, nbodies))
   call acceleration(mass, pos, acc)
   call total_energy(mass, pos, vel, energy_start)
@@ -27,7 +27,7 @@ program planets
 
   do step = 1, nsteps
     call verlet(mass, pos, vel, acc, dt)
-    if (mod(step, k_save) == 0 .or. step == nsteps) then
+    if (mod(step, k) == 0 .or. step == nsteps) then
       call append_output(out_unit, step * dt, pos)
       frames = frames + 1
     end if
