@@ -3,7 +3,7 @@ module forces
     implicit none
 contains
 
-    subroutine accelerations(mass, pos, acc)
+    subroutine acceleration(mass, pos, acc)
         real(dp), intent(in)  :: mass(:), pos(:,:)
         real(dp), intent(out) :: acc(:,:)
         real(dp) :: d(3), r
@@ -22,7 +22,7 @@ contains
             acc(:,j) = acc(:,j) - G * mass(i) * d / r**3
         end do
         end do
-    end subroutine accelerations
+    end subroutine acceleration
 
     subroutine total_energy(mass, pos, vel, energy)
         real(dp), intent(in) :: mass(:), pos(:,:), vel(:,:)
